@@ -108,3 +108,20 @@ const displayProductDetails=(product)=>{
                 </div>`
   document.getElementById("product_modal").showModal()
 }
+
+// tranding product
+fetch("https://fakestoreapi.com/products")
+.then(res=>res.json())
+.then(data=>allproduct(data))
+
+const allproduct=(products)=>{
+  products.filter(product=>{
+    if(product.rating.rate>4){
+       console.log(product.rating.rate)
+    }
+   
+  })
+}
+
+
+ 

@@ -9,10 +9,14 @@ const catagoryShowFunction=(catagorys)=>{
   // console.log(catagorys)
   const catagoryBtn= document.getElementById("catagoryBtn")
   catagoryBtn.innerHTML=" "
-
-  for(let catagory of catagorys){
+let index=0
+  for(let catagory of catagorys){index,
+    // console.log(index, catagory)
+    index++
+    
     const btn= document.createElement("div")
-    btn.innerHTML=`<button class="btn btn-active btn-outline" >${catagory}</button>`
+    // console.log(btn)
+    btn.innerHTML=`<button  class="btn btn-active btn-outline" id="catagory-btn"  >${catagory}</button>`
     
     btn.addEventListener("click", () => {
       // console.log(catagory)
@@ -27,6 +31,11 @@ const catagoryShowFunction=(catagorys)=>{
   
 }
 
+// btnactive function
+
+const catagoryBtnFun=(catagory)=>{
+
+}
 
 // all product show functionalty
 fetch("https://fakestoreapi.com/products")
@@ -57,7 +66,7 @@ const allProductShowFunction=(allProducts)=>{
     <p class="text-md">${product.title}</p>
     <p class="text-lg font-bold">${product.price}$</p>
     <div class="card-actions justify-end">
-      <button class="btn btn-outline">Details</button>
+      <button class="btn btn-outline" onclick="loadProductDetails(${product.id})">Details</button>
       <button class=" btn btn-primary" onclick="addToCart(${product.id})">Add to cart</button>
     </div>
   </div>
@@ -79,4 +88,23 @@ const count= document.createElement("div")
 count.innerHTML=`<p>Cart--${carts.length}</p>`
 badge.append(count)
 
+}
+
+// loadProductDetails
+const loadProductDetails=(id)=>{
+ fetch(`https://fakestoreapi.com/products/${id}`)
+ .then(res=>res.json())
+ .then(data=>displayProductDetails(data))
+}
+
+const displayProductDetails=(product)=>{
+  // console.log(product)
+  const productContainer= document.getElementById("productContainer")
+  productContainer.innerHTML=`<div class="space-y-5">
+                    <p class="text-md font-bold">Title: ${product.title}</p>
+                    <p>Description: ${product.description}</p>
+                    <p>Rating: ${product.rating.rate}</p>
+                    <button class="btn btn-primary">Buy Now</button>
+                </div>`
+  document.getElementById("product_modal").showModal()
 }

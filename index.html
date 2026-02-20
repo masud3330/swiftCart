@@ -52,7 +52,7 @@
     
     <!-- banner section -->
     <section>
-        <div class="hero min-h-screen" style="background-image: url(/assignment1/Assests/image.png);">
+        <div class="hero min-h-screen" style="background-image: url(Assests/image.png);">
             <div class="hero-overlay"></div>
             <div class=" text-neutral-content p-4">
                 <div class="md:w-1/2">
@@ -186,6 +186,25 @@
     
     </section>
 
+
+    <!-- modal -->
+
+    <!-- Open the modal using ID.showModal() method -->
+    <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+    <dialog id="product_modal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            
+            <div id="productContainer">
+                
+            </div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
     <!-- js file add -->
      <script src="script.js"></script>
 </body>

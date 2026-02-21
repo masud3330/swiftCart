@@ -99,6 +99,7 @@ const loadProductDetails=(id)=>{
 
 const displayProductDetails=(product)=>{
   // console.log(product)
+
   const productContainer= document.getElementById("productContainer")
   productContainer.innerHTML=`<div class="space-y-5">
                     <p class="text-md font-bold">Title: ${product.title}</p>
@@ -130,6 +131,10 @@ const allproduct=(products)=>{
                     <div class=" badge-secondary">$ ${product.price}</div>
                 </h2>
                 <P>Rating: ${product.rating.rate}</P>
+        <div class="flex justify-between items-center">
+        <button  class=" btn btn-outline" onclick="displayProductDetails(${product.price})">Details</button>
+        <button class=" btn btn-primary">Add to Cart</button>
+        </div>
             </div>
         </div>`
         trandingCard.append(card)

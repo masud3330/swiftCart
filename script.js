@@ -115,13 +115,32 @@ fetch("https://fakestoreapi.com/products")
 .then(data=>allproduct(data))
 
 const allproduct=(products)=>{
+  const trandingCard= document.getElementById("trandingCard")
+  trandingCard.innerHTML=""
   products.filter(product=>{
     if(product.rating.rate>4){
-       console.log(product.rating.rate)
+      const card= document.createElement("div")
+      card.innerHTML=`<div class="card bg-base-100 w-64 shadow-sm gap-5">
+            <figure>
+                <img src=${product.image} alt="Shoes" class="w-20" />
+            </figure>
+            <div class="card-body">
+                <h2 class="card-title">
+                    ${product.category}
+                    <div class=" badge-secondary">$ ${product.price}</div>
+                </h2>
+                <P>Rating: ${product.rating.rate}</P>
+            </div>
+        </div>`
+        trandingCard.append(card)
+      //  console.log(product)
     }
    
   })
 }
 
+// netlify link
+
+// https://strong-meringue-3ed15b.netlify.app/
 
  
